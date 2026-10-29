@@ -20,7 +20,7 @@
 }
 
 @theme {
-    /* Remove Tailwind's default palette so only Syara colors exist */
+    /* Remove Tailwind's default palette so only Siyara colors exist */
     --color-*: initial;
     --color-white: #ffffff;
     --color-black: #000000;
@@ -228,7 +228,7 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* --- shadcn tokens, mapped to Syara -------------------------------------- */
+/* --- shadcn tokens, mapped to Siyara ------------------------------------- */
 :root {
     --background: #fffdfb; /* surface-page */
     --foreground: #291c21; /* text-primary */
@@ -481,7 +481,8 @@
     }
     &:hover::after,
     &:focus-visible::after,
-    &[aria-current="page"]::after {
+    &[aria-current="page"]::after,
+    &[aria-current="true"]::after {
         right: 0;
     }
 }

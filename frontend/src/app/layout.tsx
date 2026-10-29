@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Playfair_Display, Jost, Pinyon_Script } from "next/font/google"
 import { Toaster } from "sonner"
 import "./globals.css"
+import { AnnouncementBar } from "@/components/navigation/announcement-bar"
+import { Navbar } from "@/components/navigation/navbar"
 import AuthProvider from "@/components/providers/AuthProvider"
 import { FREE_SHIPPING_THRESHOLD, SITE } from "@/lib/config"
 import { formatRs } from "@/lib/format"
@@ -47,7 +49,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <Toaster richColors position="bottom-right" />
-          <nav></nav>
+          <AnnouncementBar />
+          <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>
           <footer></footer>
         </AuthProvider>
