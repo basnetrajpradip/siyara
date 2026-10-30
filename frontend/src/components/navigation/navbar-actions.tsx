@@ -2,27 +2,46 @@
 
 import Link from "next/link"
 import { CircleUserRound, Heart, Search, ShoppingBag } from "lucide-react"
-import { useAuthStore } from "@/store/useAuthStore"
+import { useHasMounted } from "@/hooks/use-has-mounted"
 import { cn } from "@/lib/utils"
+import { selectCartCount, useCartStore } from "@/store/use-cart-store"
+import { useUiStore } from "@/store/use-ui-store"
+import { useAuthStore } from "@/store/useAuthStore"
+import { selectWishlistCount, useWishlistStore } from "@/store/use-wishlist-store"
 
-const iconButton =
+/** shared with mobile-menu-button.tsx until Day 5 moves it into a Button variant */
+export const iconButton =
   "relative grid size-10 place-items-center rounded-full text-ink-800 transition hover:bg-blush-50 hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-95"
 
-// Client because it reads stores. Day 3 swaps the zeros for the cart/wishlist stores
-// (guarded with useHasMounted) and wires search/cart to open their overlays.
+// Client because it reads stores and handles clicks. Search and the bag don't render their
+// overlays here: they flip `overlay` in the UI store, and the overlays in app/layout.tsx open.
 export function NavbarActions() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
-  const wishlistCount = 0
-  const cartCount = 0
+  const openOverlay = useUiStore((s) => s.open)
+
+  // The counts come from localStorage, which the server can't read: it renders 0. Showing the
+  // real count on the very first client render would make React's hydration see different
+  // HTML. So the first render matches the server (0), and the count appears right after mount.
+  const hasMounted = useHasMounted()
+  const wishlistCount = useWishlistStore(selectWishlistCount)
+  const cartCount = useCartStore(selectCartCount)
+  const wishlistBadge = hasMounted ? wishlistCount : 0
+  const cartBadge = hasMounted ? cartCount : 0
 
   return (
     <div className="flex items-center gap-0.5 sm:gap-1">
-      <button type="button" aria-label="Search" className={iconButton}>
+      <button
+        type="button"
+        aria-label="Search"
+        aria-haspopup="dialog"
+        onClick={() => openOverlay("search")}
+        className={iconButton}
+      >
         <Search className="size-5" aria-hidden="true" />
       </button>
-      <Link href="/wishlist" aria-label={countLabel("Wishlist", wishlistCount)} className={iconButton}>
+      <Link href="/wishlist" aria-label={countLabel("Wishlist", wishlistBadge)} className={iconButton}>
         <Heart className="size-5" aria-hidden="true" />
-        <CountBadge count={wishlistCount} />
+        <CountBadge count={wishlistBadge} />
       </Link>
       <Link
         href={isAuthenticated ? "/profile" : "/login"}
@@ -31,9 +50,15 @@ export function NavbarActions() {
       >
         <CircleUserRound className="size-5" aria-hidden="true" />
       </Link>
-      <button type="button" aria-label={countLabel("Shopping bag", cartCount)} className={iconButton}>
+      <button
+        type="button"
+        aria-label={countLabel("Shopping bag", cartBadge)}
+        aria-haspopup="dialog"
+        onClick={() => openOverlay("cart")}
+        className={iconButton}
+      >
         <ShoppingBag className="size-5" aria-hidden="true" />
-        <CountBadge count={cartCount} />
+        <CountBadge count={cartBadge} />
       </button>
     </div>
   )

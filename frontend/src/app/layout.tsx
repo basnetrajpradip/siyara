@@ -2,8 +2,13 @@ import type { Metadata } from "next"
 import { Playfair_Display, Jost, Pinyon_Script } from "next/font/google"
 import { Toaster } from "sonner"
 import "./globals.css"
+import { CartDrawer } from "@/components/cart/cart-drawer"
+import { BackToTop } from "@/components/layout/back-to-top"
 import { AnnouncementBar } from "@/components/navigation/announcement-bar"
+import { Footer } from "@/components/navigation/footer"
+import { MobileMenu } from "@/components/navigation/mobile-menu"
 import { Navbar } from "@/components/navigation/navbar"
+import { SearchDialog } from "@/components/search/search-dialog"
 import AuthProvider from "@/components/providers/AuthProvider"
 import { FREE_SHIPPING_THRESHOLD, SITE } from "@/lib/config"
 import { formatRs } from "@/lib/format"
@@ -48,11 +53,18 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${jost.variable} ${pinyon.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <Toaster richColors position="bottom-right" />
+          {/* top-center: the bottom-right corner belongs to <BackToTop /> */}
+          <Toaster richColors position="top-center" />
           <AnnouncementBar />
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>
-          <footer></footer>
+          <Footer />
+          <BackToTop />
+          {/* Overlays live here once, not inside the navbar: they're opened through the UI
+              store from anywhere (navbar today, product cards on Day 4). */}
+          <CartDrawer />
+          <SearchDialog />
+          <MobileMenu />
         </AuthProvider>
       </body>
     </html>

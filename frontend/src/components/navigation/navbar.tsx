@@ -2,6 +2,7 @@ import { Container } from "@/components/layout/container"
 import { mainNav } from "@/data/navigation/main-nav"
 import { cn } from "@/lib/utils"
 import { Logo } from "./logo"
+import { MobileMenuButton } from "./mobile-menu-button"
 import { NavbarActions } from "./navbar-actions"
 import { NavDropdown } from "./nav-dropdown"
 import { NavLink } from "./nav-link"
@@ -9,7 +10,7 @@ import { StickyHeader } from "./sticky-header"
 
 // Server Component: no "use client". The nav data, logo and markup render to HTML on the
 // server. Only the islands below ship JavaScript: StickyHeader (scroll), NavLink (active
-// state), NavDropdown (open/close) and NavbarActions (stores).
+// state), NavDropdown (open/close), MobileMenuButton and NavbarActions (stores).
 
 const desktopLink =
   "nav-link flex items-center gap-1 py-2 text-body-sm font-semibold tracking-wider uppercase transition-colors hover:text-brand-600 focus-visible:outline-none data-active:text-brand-600"
@@ -18,8 +19,8 @@ export function Navbar() {
   return (
     <StickyHeader>
       <Container className="flex h-16 items-center gap-2 lg:h-19">
-        {/* Day 3: the mobile-menu button goes here, left of the logo */}
-        <div className="flex flex-1 items-center lg:flex-none">
+        <div className="flex flex-1 items-center gap-1 lg:flex-none">
+          <MobileMenuButton />
           <Logo />
         </div>
 
