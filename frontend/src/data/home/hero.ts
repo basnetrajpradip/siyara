@@ -1,4 +1,5 @@
 // Homepage hero copy. Never comes from the API.
+import { BadgeCheck, Star, type LucideIcon } from "lucide-react"
 
 export type HeroContent = {
   eyebrow: string
@@ -8,7 +9,7 @@ export type HeroContent = {
   primaryCta: { label: string; href: string }
   secondaryCta: { label: string; href: string }
   image: { src: string; alt: string }
-  floatingBadges: { title: string; subtitle: string }[]
+  floatingBadges: { icon: LucideIcon; title: string; subtitle: string }[]
   /** avatars next to the social-proof line */
   avatars: string[]
 }
@@ -35,8 +36,8 @@ export const hero: HeroContent = {
   secondaryCta: { label: "Explore Categories", href: "/products" },
   image: { src: "/images/hero-model.jpg", alt: "Model wearing a blush pink Siyara saree" },
   floatingBadges: [
-    { title: "Festive Edit 2026", subtitle: "Just launched" },
-    { title: "Premium Fabric", subtitle: "Hand-finished" },
+    { icon: BadgeCheck, title: "Festive Edit 2026", subtitle: "Just launched" },
+    { icon: Star, title: "Premium Fabric", subtitle: "Hand-finished" },
   ],
   avatars: [
     "/images/product-saree-pink.jpg",

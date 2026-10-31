@@ -12,6 +12,12 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   return products.find((p) => p.slug === slug && p.isActive) ?? null
 }
 
+/** Newest first. Later: the list endpoint with `sort=newest&limit=` (backend wish list). */
+export async function getNewArrivals(limit = 8): Promise<Product[]> {
+  const all = await getProducts()
+  return [...all].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit)
+}
+
 /**
  * Case-insensitive match on name, category and fabric. An empty query returns the newest
  * products as suggestions. Later this becomes a call to the search endpoint (backend wish list).

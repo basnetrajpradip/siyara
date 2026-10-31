@@ -52,9 +52,10 @@ export function Navbar() {
         <NavbarActions />
       </Container>
 
-      {/* Mobile: the top-level links as a swipeable strip. Same data as the desktop nav. */}
+      {/* Mobile: the top-level links as a swipeable strip. Same data as the desktop nav.
+          edge-fade-x (globals.css) fades the side that has more links, so it reads as scrollable. */}
       <nav aria-label="Categories" className="border-t border-border-subtle lg:hidden">
-        <Container className="no-scrollbar flex items-center gap-5 overflow-x-auto py-2.5">
+        <Container className="edge-fade-x no-scrollbar flex items-center gap-5 overflow-x-auto py-2.5">
           {mainNav.map((item) => (
             <NavLink
               key={item.href}

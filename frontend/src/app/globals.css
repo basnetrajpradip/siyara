@@ -447,6 +447,40 @@
     &::-webkit-scrollbar-thumb { background: var(--color-blush-200); border-radius: 999px; }
 }
 
+/* Fades the edges of a horizontal scroller so people can tell there's more to swipe.
+ * Everywhere: the right edge fades. Where scroll-driven animations exist (Chrome, Safari 26),
+ * each edge fades only while there's content hidden behind it: no left fade at the start,
+ * no right fade at the end. Turn it off where the row stops scrolling: `sm:mask-none`. */
+@property --edge-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --edge-fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 2rem;
+}
+@keyframes edge-fade-x {
+    0% { --edge-fade-start: 0px; --edge-fade-end: 2rem; }
+    10% { --edge-fade-start: 2rem; }
+    90% { --edge-fade-end: 2rem; }
+    100% { --edge-fade-start: 2rem; --edge-fade-end: 0px; }
+}
+@utility edge-fade-x {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        var(--color-black) var(--edge-fade-start),
+        var(--color-black) calc(100% - var(--edge-fade-end)),
+        transparent
+    );
+    @supports (animation-timeline: scroll()) {
+        animation: edge-fade-x linear both;
+        animation-timeline: scroll(self inline);
+    }
+}
+
 /* soft dotted backdrop for hero / promo */
 @utility dot-grid {
     background-image: radial-gradient(
