@@ -60,7 +60,7 @@ export function NewsletterForm() {
           type="submit"
           aria-label="Subscribe"
           disabled={isSubmitting}
-          className="btn-shine grid w-14 shrink-0 place-items-center bg-brand-600 text-white transition-colors hover:bg-brand-700 focus-visible:bg-brand-700 focus-visible:outline-none disabled:opacity-70"
+          className="grid w-14 shrink-0 place-items-center bg-brand-600 text-white transition-colors hover:bg-brand-700 focus-visible:bg-brand-700 focus-visible:outline-none disabled:opacity-70"
         >
           {isSubmitting ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />

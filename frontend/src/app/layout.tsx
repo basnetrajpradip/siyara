@@ -53,8 +53,10 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${jost.variable} ${pinyon.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          {/* top-center: the bottom-right corner belongs to <BackToTop /> */}
-          <Toaster richColors position="top-center" />
+          {/* top-center: the bottom-right corner belongs to <BackToTop />. Sonner sets its own
+              z-index in an unlayered stylesheet, which beats a Tailwind class, so the token from
+              the stacking scale in globals.css goes in `style`. */}
+          <Toaster richColors position="top-center" style={{ zIndex: "var(--z-toast)" }} />
           <AnnouncementBar />
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>

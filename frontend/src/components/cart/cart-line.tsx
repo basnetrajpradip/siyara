@@ -4,8 +4,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { Trash2 } from "lucide-react"
 import { toast } from "sonner"
+import { buttonVariants } from "@/components/ui/button"
 import { QuantityStepper } from "@/components/ui/quantity-stepper"
 import { formatRs } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { lineKey, MAX_LINE_QTY, useCartStore, type CartLine as CartLineData } from "@/store/use-cart-store"
 
 type CartLineProps = {
@@ -58,7 +60,7 @@ export function CartLine({ line, index, onNavigate }: CartLineProps) {
             type="button"
             aria-label={`Remove ${line.name}`}
             onClick={handleRemove}
-            className="-mt-2 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-text-tertiary transition-colors hover:bg-error-50 hover:text-error-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "-mt-2 -mr-2 text-text-tertiary hover:bg-error-50 hover:text-error-700")}
           >
             <Trash2 className="size-4" aria-hidden="true" />
           </button>

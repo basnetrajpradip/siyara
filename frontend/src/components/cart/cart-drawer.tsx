@@ -2,8 +2,10 @@
 
 import Link from "next/link"
 import { ArrowRight, ShoppingBag, X } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { formatRs } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { lineKey, selectCartCount, selectSubtotal, useCartStore } from "@/store/use-cart-store"
 import { useUiStore } from "@/store/use-ui-store"
 import { CartLine } from "./cart-line"
@@ -45,7 +47,7 @@ export function CartDrawer() {
           </SheetTitle>
           <SheetClose
             aria-label="Close shopping bag"
-            className="-mr-2 grid size-11 place-items-center rounded-full text-ink-800 transition-colors hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "-mr-2")}
           >
             <X className="size-5" aria-hidden="true" />
           </SheetClose>
@@ -75,11 +77,11 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={close}
-                className="btn-shine mt-3 flex h-12 items-center justify-center gap-2 rounded-full bg-brand-600 text-body-sm font-semibold tracking-wider text-white uppercase shadow-lg shadow-brand-200 transition-colors hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                className={cn(buttonVariants({ size: "lg" }), "mt-3 w-full")}
               >
                 Proceed to Checkout <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <SheetClose className="mt-1 h-11 w-full text-center text-body-sm font-semibold text-text-secondary underline-offset-4 hover:text-brand-600 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <SheetClose className={cn(buttonVariants({ variant: "link" }), "mt-1 w-full")}>
                 Continue shopping
               </SheetClose>
             </SheetFooter>
@@ -100,7 +102,7 @@ function EmptyBag() {
       <p className="mt-1 max-w-60 text-body-sm text-text-secondary">
         Beautiful sarees, kurtis and more are waiting for you.
       </p>
-      <SheetClose className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-7 text-body-sm font-semibold tracking-wider text-white uppercase transition-colors hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none">
+      <SheetClose className={cn(buttonVariants(), "mt-5")}>
         Start Shopping <ArrowRight className="size-4" aria-hidden="true" />
       </SheetClose>
     </div>

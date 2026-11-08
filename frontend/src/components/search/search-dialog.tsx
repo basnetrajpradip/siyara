@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Loader2, Search, X } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Stars } from "@/components/ui/stars"
 import type { Product } from "@/data/products/types"
@@ -11,6 +12,7 @@ import { popularSearches } from "@/data/search/popular-searches"
 import { useDebounce } from "@/hooks/useDebounce"
 import { formatRs } from "@/lib/format"
 import { getFinalPrice, getPrimaryImage } from "@/lib/product-utils"
+import { cn } from "@/lib/utils"
 import { useUiStore } from "@/store/use-ui-store"
 
 /** Mounted once in app/layout.tsx, opened from the navbar search button. */
@@ -92,7 +94,7 @@ function SearchPanel({
         />
         <DialogClose
           aria-label="Close search"
-          className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-ink-800 transition-colors hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "-mr-2")}
         >
           <X className="size-5" aria-hidden="true" />
         </DialogClose>

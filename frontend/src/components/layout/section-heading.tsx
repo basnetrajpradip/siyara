@@ -1,4 +1,3 @@
-import { Heart } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Reveal } from "./reveal"
 
@@ -24,11 +23,9 @@ export function SectionHeading({ eyebrow, title, subtitle, align = "center", id,
       <h2 id={id} className="mt-1">
         {title}
       </h2>
-      <div aria-hidden="true" className={cn("mt-2 flex items-center gap-2", centered && "justify-center")}>
-        <span className="h-px w-10 bg-linear-to-r from-transparent to-brand-300" />
-        <Heart className="size-3 fill-brand-400 text-brand-400" />
-        <span className="h-px w-10 bg-linear-to-l from-transparent to-brand-300" />
-      </div>
+      {/* One short gold "zari" rule. Day 5 replaced the heart divider here, so every section
+          heading on the site changed with this one edit. */}
+      <span aria-hidden="true" className={cn("mt-3 block h-0.5 w-10 rounded-full bg-gold-400", centered && "mx-auto")} />
       {subtitle && (
         <p className={cn("mt-2 max-w-xl text-body-md text-text-secondary", centered && "mx-auto")}>{subtitle}</p>
       )}

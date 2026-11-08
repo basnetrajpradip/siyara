@@ -62,7 +62,7 @@ export function NavDropdown({ label, href, items, linkClassName }: NavDropdownPr
       <div
         id={panelId}
         className={cn(
-          "absolute top-full left-1/2 z-50 w-52 -translate-x-1/2 pt-1 transition duration-200 motion-reduce:transition-none",
+          "absolute top-full left-1/2 z-10 w-52 -translate-x-1/2 pt-1 transition duration-200 motion-reduce:transition-none",
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
         )}
       >

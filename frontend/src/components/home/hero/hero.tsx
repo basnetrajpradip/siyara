@@ -2,13 +2,15 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Container } from "@/components/layout/container"
+import { buttonVariants } from "@/components/ui/button"
 import { Stars } from "@/components/ui/stars"
 import { hero, socialProof } from "@/data/home/hero"
 import { cn } from "@/lib/utils"
 import { TrustStrip } from "./trust-strip"
 
-const cta =
-  "inline-flex h-13 w-full items-center justify-center gap-2 rounded-full px-8 text-body-sm font-semibold tracking-widest uppercase transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:w-auto"
+// buttonVariants() is a plain function, so this Server Component styles its links with the same
+// classes as <Button>, without shipping any JavaScript.
+const cta = "w-full sm:w-auto"
 
 // Server Component with no client islands at all: the whole hero arrives as HTML.
 // No <Reveal> either: it's on screen at load, and fading in the LCP image would delay it.
@@ -59,7 +61,7 @@ export function Hero() {
           <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href={hero.primaryCta.href}
-              className={cn(cta, "group bg-brand-600 text-white shadow-lg shadow-brand-200 hover:bg-brand-700")}
+              className={cn(buttonVariants({ size: "lg" }), cta, "group")}
             >
               {hero.primaryCta.label}
               <ArrowRight
@@ -69,7 +71,7 @@ export function Hero() {
             </Link>
             <Link
               href={hero.secondaryCta.href}
-              className={cn(cta, "border border-ink-900/15 bg-white/70 text-ink-900 hover:border-brand-300 hover:text-brand-600")}
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), cta)}
             >
               {hero.secondaryCta.label}
             </Link>

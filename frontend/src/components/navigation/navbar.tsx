@@ -13,7 +13,7 @@ import { StickyHeader } from "./sticky-header"
 // state), NavDropdown (open/close), MobileMenuButton and NavbarActions (stores).
 
 const desktopLink =
-  "nav-link flex items-center gap-1 py-2 text-body-sm font-semibold tracking-wider uppercase transition-colors hover:text-brand-600 focus-visible:outline-none data-active:text-brand-600"
+  "nav-link flex items-center gap-1 py-2 text-body-md font-medium transition-colors hover:text-brand-600 focus-visible:outline-none data-active:text-brand-600"
 
 export function Navbar() {
   return (
@@ -62,7 +62,7 @@ export function Navbar() {
               href={item.href}
               sectionHrefs={item.children?.map((child) => child.href)}
               className={cn(
-                "text-caption font-semibold tracking-wider whitespace-nowrap uppercase transition-colors data-active:text-brand-600",
+                "text-body-sm font-medium whitespace-nowrap transition-colors data-active:text-brand-600",
                 item.highlight ? "text-brand-600" : "text-text-secondary",
               )}
             >

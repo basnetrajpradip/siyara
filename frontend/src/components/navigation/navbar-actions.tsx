@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { CircleUserRound, Heart, Search, ShoppingBag } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
 import { useHasMounted } from "@/hooks/use-has-mounted"
 import { cn } from "@/lib/utils"
 import { selectCartCount, useCartStore } from "@/store/use-cart-store"
@@ -9,9 +10,8 @@ import { useUiStore } from "@/store/use-ui-store"
 import { useAuthStore } from "@/store/useAuthStore"
 import { selectWishlistCount, useWishlistStore } from "@/store/use-wishlist-store"
 
-/** shared with mobile-menu-button.tsx until Day 5 moves it into a Button variant */
-export const iconButton =
-  "relative grid size-10 place-items-center rounded-full text-ink-800 transition hover:bg-blush-50 hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-95"
+// `relative` anchors the count badge. The rest (size, hover, focus ring) is the shared variant.
+const iconButton = cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "relative")
 
 // Client because it reads stores and handles clicks. Search and the bag don't render their
 // overlays here: they flip `overlay` in the UI store, and the overlays in app/layout.tsx open.

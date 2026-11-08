@@ -3,6 +3,7 @@
 import { useId, useState } from "react"
 import Link from "next/link"
 import { ChevronDown, CircleUserRound, Heart, PackageSearch, Phone, X } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { mainNav, type NavItem } from "@/data/navigation/main-nav"
 import { CONTACT } from "@/lib/config"
@@ -41,7 +42,7 @@ export function MobileMenu() {
           </div>
           <SheetClose
             aria-label="Close menu"
-            className="-mr-2 grid size-11 place-items-center rounded-full text-ink-800 transition-colors hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "-mr-2")}
           >
             <X className="size-5" aria-hidden="true" />
           </SheetClose>
@@ -77,7 +78,7 @@ export function MobileMenu() {
 }
 
 const topLink =
-  "flex min-h-12 flex-1 items-center gap-2 text-body-md font-semibold tracking-wider uppercase transition-colors hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:text-brand-600"
+  "flex min-h-12 flex-1 items-center gap-2 text-body-lg font-medium transition-colors hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:text-brand-600"
 
 /**
  * Same disclosure pattern as the desktop NavDropdown: the label goes to the section page and

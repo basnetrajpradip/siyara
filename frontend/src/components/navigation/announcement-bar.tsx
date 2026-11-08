@@ -7,8 +7,9 @@ import { formatRs } from "@/lib/format"
 // No "use client": nothing here reacts to the user, so it ships as plain HTML with zero JS.
 // Login moved to the navbar's account icon, which can tell guests from signed-in users.
 export function AnnouncementBar() {
+  // A labelled <section> is a region landmark, so the bar's text isn't outside every landmark (axe).
   return (
-    <div className="bg-linear-to-r from-brand-800 via-brand-600 to-brand-800 text-white">
+    <section aria-label="Store announcement" className="bg-linear-to-r from-brand-800 via-brand-600 to-brand-800 text-white">
       <Container className="flex h-9 items-center justify-between gap-3 text-caption">
         <p className="flex min-w-0 flex-1 items-center justify-center gap-1.5 sm:justify-start lg:justify-center">
           <Sparkles className="size-3.5 shrink-0 text-gold-300" aria-hidden="true" />
@@ -26,6 +27,6 @@ export function AnnouncementBar() {
           Track Order
         </Link>
       </Container>
-    </div>
+    </section>
   )
 }

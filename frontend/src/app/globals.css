@@ -375,6 +375,22 @@
     @apply font-script text-brand-800;
 }
 
+/* --- Stacking order -------------------------------------------------------
+ *    Every layer that floats above the page, from lowest to highest. Use these
+ *    instead of z-40 / z-50 / z-[90], so the order is decided once, here.
+ *    Tailwind v4 has no z-index namespace in @theme, so each one is a utility.
+ *    (Plain `z-10` is still fine *inside* a component, e.g. a button above a card's link.) */
+:root {
+    --z-floating: 30; /* back-to-top */
+    --z-header: 40;   /* sticky header (and its dropdowns, which stack inside it) */
+    --z-overlay: 50;  /* Sheet / Dialog backdrop and popup */
+    --z-toast: 60;    /* sonner: a toast fired from inside the cart drawer must sit above it */
+}
+@utility z-floating { z-index: var(--z-floating); }
+@utility z-header { z-index: var(--z-header); }
+@utility z-overlay { z-index: var(--z-overlay); }
+@utility z-toast { z-index: var(--z-toast); }
+
 /* --- Motion -------------------------------------------------------------
  *    In Tailwind v4 an `--animate-*` variable in @theme becomes a utility:
  *    `--animate-fade-in` → `animate-fade-in`. Keyframes placed inside @theme
@@ -481,6 +497,11 @@
     }
 }
 
+/* Tailwind v4 has no animation-play-state utility. Used by the marquee: `hover:paused`. */
+@utility paused {
+    animation-play-state: paused;
+}
+
 /* soft dotted backdrop for hero / promo */
 @utility dot-grid {
     background-image: radial-gradient(
@@ -519,29 +540,6 @@
     &[aria-current="true"]::after {
         right: 0;
     }
-}
-
-/* light sweep across a button on hover */
-@utility btn-shine {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background: linear-gradient(
-            105deg,
-            transparent 40%,
-            color-mix(in oklab, var(--color-white) 45%, transparent) 50%,
-            transparent 60%
-        );
-        transform: translateX(-120%);
-        transition: transform 0.7s ease;
-        pointer-events: none;
-    }
-    &:hover::before { transform: translateX(120%); }
 }
 
 /* Scroll reveal. Visible by default, so content never stays hidden when JS is
@@ -583,5 +581,4 @@
     }
 
     .nav-link::after { transition: none; }
-    .btn-shine::before { display: none; }
 }

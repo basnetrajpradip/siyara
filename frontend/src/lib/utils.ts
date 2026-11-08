@@ -23,6 +23,8 @@ const twMerge = extendTailwindMerge({
           ],
         },
       ],
+      // the stacking scale from globals.css, so cn("z-header", "z-overlay") keeps only the last
+      z: [{ z: ["floating", "header", "overlay", "toast"] }],
     },
   },
 })
