@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { Loader2, Search, X } from "lucide-react"
+import { ArrowRight, Loader2, Search, X } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Stars } from "@/components/ui/stars"
@@ -74,10 +75,21 @@ function SearchPanel({
   const loading = result?.query !== debouncedQuery
   const products = result?.products ?? []
   const isEmptyQuery = query.trim() === ""
+  const router = useRouter()
+  const resultsHref = `/products?q=${encodeURIComponent(query.trim())}`
+
+  // Enter goes to the full results page. A <form role="search"> gives this for free (and
+  // marks the landmark); preventDefault stops the browser's own full-page GET.
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (isEmptyQuery) return
+    router.push(resultsHref)
+    onNavigate()
+  }
 
   return (
     <>
-      <div className="flex items-center gap-3 border-b border-border-subtle px-5 py-3">
+      <form role="search" onSubmit={handleSubmit} className="flex items-center gap-3 border-b border-border-subtle px-5 py-3">
         {loading ? (
           <Loader2 className="size-5 shrink-0 animate-spin text-brand-600" aria-hidden="true" />
         ) : (
@@ -98,7 +110,7 @@ function SearchPanel({
         >
           <X className="size-5" aria-hidden="true" />
         </DialogClose>
-      </div>
+      </form>
 
       <div className="thin-scroll max-h-[70dvh] overflow-y-auto px-5 py-4">
         {isEmptyQuery && (
@@ -142,11 +154,24 @@ function SearchPanel({
             No matches for &ldquo;{query.trim()}&rdquo;. Try &ldquo;saree&rdquo;, &ldquo;kurti&rdquo; or &ldquo;lehenga&rdquo;.
           </p>
         ) : (
-          <ul className="mt-3 space-y-1">
-            {products.map((product) => (
-              <SearchResultItem key={product.id} product={product} onNavigate={onNavigate} />
-            ))}
-          </ul>
+          <>
+            <ul className="mt-3 space-y-1">
+              {products.map((product) => (
+                <SearchResultItem key={product.id} product={product} onNavigate={onNavigate} />
+              ))}
+            </ul>
+            {/* The dialog shows the first few matches; the page shows them all, with filters. */}
+            {!isEmptyQuery && !loading && (
+              <Link
+                href={resultsHref}
+                onClick={onNavigate}
+                className={cn(buttonVariants({ variant: "outline" }), "mt-4 w-full")}
+              >
+                See all results for &ldquo;{query.trim()}&rdquo;
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
+          </>
         )}
       </div>
     </>
@@ -154,7 +179,7 @@ function SearchPanel({
 }
 
 // A result links to the product page instead of the mockup's "Add" button: clothing needs a
-// size, which is chosen on the product page (Day 6).
+// size, which is chosen on the product page.
 function SearchResultItem({ product, onNavigate }: { product: Product; onNavigate: () => void }) {
   const image = getPrimaryImage(product)
 

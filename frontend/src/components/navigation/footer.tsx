@@ -14,7 +14,9 @@ const socialLinks = [
   { label: "TikTok", href: SOCIALS.tiktok, Icon: TiktokIcon },
 ]
 
-// The base layer styles every <h3> as a large serif heading, so these small labels override it.
+// The base layer styles every <h2> as a large brand-colored serif heading, so these small labels
+// override it. They are h2s (not h3s) because the footer sits right after the page content, and an
+// h3 there would skip a level on pages without their own h2 (axe "heading-order").
 const columnHeading = "font-sans text-overline text-gold-300 uppercase"
 
 // Server Component: links, contact details and copy are static, so the whole footer ships as
@@ -60,7 +62,7 @@ export function Footer() {
 
         {footerLinkGroups.map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <h3 className={columnHeading}>{group.title}</h3>
+            <h2 className={columnHeading}>{group.title}</h2>
             <ul className="mt-4 space-y-1">
               {group.links.map((link) => (
                 <li key={link.href}>
@@ -83,7 +85,7 @@ export function Footer() {
         ))}
 
         <div>
-          <h3 className={columnHeading}>Contact Us</h3>
+          <h2 className={columnHeading}>Contact Us</h2>
           <address className="mt-4 space-y-1 text-body-md text-blush-100/75 not-italic">
             <a href={CONTACT.phoneHref} className="flex min-h-8 items-center gap-2.5 text-blush-100/75 hover:text-white">
               <Phone className="size-4 shrink-0 text-brand-300" aria-hidden="true" /> {CONTACT.phone}
@@ -96,7 +98,7 @@ export function Footer() {
             </p>
           </address>
 
-          <h3 className={`${columnHeading} mt-6`}>Newsletter</h3>
+          <h2 className={`${columnHeading} mt-6`}>Newsletter</h2>
           <p className="mt-2 text-body-sm text-blush-100/70">
             Get new arrivals, festive offers and members-only deals first.
           </p>
