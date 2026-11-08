@@ -4,7 +4,7 @@ import { formatRs } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 // Plain props in, markup out: no hooks and no directive. It renders on the client inside the
-// cart drawer today, and could render on the server on /cart (Day 7) without changes.
+// cart drawer and inside the /cart page's client view, unchanged.
 export function FreeShippingMeter({ subtotal, className }: { subtotal: number; className?: string }) {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal)
   const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))

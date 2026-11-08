@@ -1,5 +1,5 @@
 // Footer link groups with real routes (the mockup pointed all of them at #home).
-// The pages behind these are built on Day 7. Never comes from the API.
+// Each one resolves to a real page (app/(legal)/, app/track-order/, /products). Never comes from the API.
 
 export type FooterLink = { label: string; href: string }
 export type FooterLinkGroup = { title: string; links: FooterLink[] }

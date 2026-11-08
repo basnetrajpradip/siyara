@@ -73,7 +73,7 @@ export function CartDrawer() {
               <p className="mt-0.5 text-caption font-normal text-text-tertiary">
                 Delivery and discount codes are calculated at checkout.
               </p>
-              {/* /checkout is a placeholder until payments exist (Day 7) */}
+              {/* /checkout is a placeholder until payments exist; proxy.ts asks guests to log in first */}
               <Link
                 href="/checkout"
                 onClick={close}

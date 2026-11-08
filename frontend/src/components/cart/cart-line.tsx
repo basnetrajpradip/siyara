@@ -18,7 +18,7 @@ type CartLineProps = {
   onNavigate?: () => void
 }
 
-// Shared by the drawer (today) and the /cart page (Day 7), so the remove + Undo logic lives
+// Shared by the drawer and the /cart page, so the remove + Undo logic lives
 // here once instead of in both.
 export function CartLine({ line, index, onNavigate }: CartLineProps) {
   const setQty = useCartStore((s) => s.setQty)

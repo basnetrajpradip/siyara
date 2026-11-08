@@ -7,7 +7,7 @@ type ProductGridProps = {
 }
 
 // Layout only: it takes cards as children instead of a `products` prop, so the same grid
-// works with server-rendered cards (/products, Day 6) and with cards a client component
+// works with server-rendered cards (/products, the product page) and with cards a client component
 // filters (the New Arrivals tabs). It has no "use client" and no hooks, so it can render on
 // either side of the boundary.
 export function ProductGrid({ children, className }: ProductGridProps) {
