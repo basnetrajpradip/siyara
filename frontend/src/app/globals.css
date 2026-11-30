@@ -20,7 +20,7 @@
 }
 
 @theme {
-    /* Remove Tailwind's default palette so only Syara colors exist */
+    /* Remove Tailwind's default palette so only Siyara colors exist */
     --color-*: initial;
     --color-white: #ffffff;
     --color-black: #000000;
@@ -228,7 +228,7 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* --- shadcn tokens, mapped to Syara -------------------------------------- */
+/* --- shadcn tokens, mapped to Siyara ------------------------------------- */
 :root {
     --background: #fffdfb; /* surface-page */
     --foreground: #291c21; /* text-primary */
@@ -373,4 +373,155 @@
 
 @utility logo {
     @apply font-script text-brand-800;
+}
+
+/* --- Stacking order -------------------------------------------------------
+ *    Every layer that floats above the page, from lowest to highest. Use these
+ *    instead of z-40 / z-50 / z-[90], so the order is decided once, here.
+ *    Tailwind v4 has no z-index namespace in @theme, so each one is a utility.
+ *    (Plain `z-10` is still fine *inside* a component, e.g. a button above a card's link.) */
+:root {
+    --z-floating: 30; /* back-to-top */
+    --z-header: 40;   /* sticky header (and its dropdowns, which stack inside it) */
+    --z-overlay: 50;  /* Sheet / Dialog backdrop and popup */
+    --z-toast: 60;    /* sonner: a toast fired from inside the cart drawer must sit above it */
+}
+@utility z-floating { z-index: var(--z-floating); }
+@utility z-header { z-index: var(--z-header); }
+@utility z-overlay { z-index: var(--z-overlay); }
+@utility z-toast { z-index: var(--z-toast); }
+
+/* --- Motion -------------------------------------------------------------
+ *    In Tailwind v4 an `--animate-*` variable in @theme becomes a utility:
+ *    `--animate-fade-in` → `animate-fade-in`. Keyframes placed inside @theme
+ *    are only emitted when that utility is actually used. */
+@theme {
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --animate-fade-in: fade-in 0.25s ease;
+    --animate-pop-in: pop-in 0.35s ease;
+
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes pop-in {
+        0% { transform: scale(0.4); }
+        60% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+}
+
+/* --- Effects --------------------------------------------------------------
+ *    Ported from siyara-main/src/index.css. Raw rgba()/hex values are replaced
+ *    with tokens via color-mix(), so the palette stays the single source. */
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+@utility thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blush-200) transparent;
+    &::-webkit-scrollbar { width: 6px; height: 6px; }
+    &::-webkit-scrollbar-thumb { background: var(--color-blush-200); border-radius: 999px; }
+}
+
+/* Fades the edges of a horizontal scroller so people can tell there's more to swipe.
+ * Everywhere: the right edge fades. Where scroll-driven animations exist (Chrome, Safari 26),
+ * each edge fades only while there's content hidden behind it: no left fade at the start,
+ * no right fade at the end. Turn it off where the row stops scrolling: `sm:mask-none`. */
+@property --edge-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --edge-fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 2rem;
+}
+@keyframes edge-fade-x {
+    0% { --edge-fade-start: 0px; --edge-fade-end: 2rem; }
+    10% { --edge-fade-start: 2rem; }
+    90% { --edge-fade-end: 2rem; }
+    100% { --edge-fade-start: 2rem; --edge-fade-end: 0px; }
+}
+@utility edge-fade-x {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        var(--color-black) var(--edge-fade-start),
+        var(--color-black) calc(100% - var(--edge-fade-end)),
+        transparent
+    );
+    @supports (animation-timeline: scroll()) {
+        animation: edge-fade-x linear both;
+        animation-timeline: scroll(self inline);
+    }
+}
+
+/* light petals + dots, for use on dark brand backgrounds (promo banner) */
+@utility petal-pattern {
+    background-image:
+        radial-gradient(ellipse 240px 160px at 12% 20%, color-mix(in oklab, var(--color-white) 14%, transparent), transparent 70%),
+        radial-gradient(ellipse 300px 200px at 88% 80%, color-mix(in oklab, var(--color-white) 10%, transparent), transparent 70%),
+        radial-gradient(color-mix(in oklab, var(--color-white) 16%, transparent) 1.2px, transparent 1.3px);
+    background-size: auto, auto, 22px 22px;
+}
+
+/* underline that grows on hover, and stays for the active link */
+@utility nav-link {
+    position: relative;
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: -4px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--color-brand-600);
+        transition: right 0.28s ease;
+    }
+    &:hover::after,
+    &:focus-visible::after,
+    &[aria-current="page"]::after,
+    &[aria-current="true"]::after {
+        right: 0;
+    }
+}
+
+/* Scroll reveal. Visible by default, so content never stays hidden when JS is
+ * slow or off. The <Reveal> component (Day 2) sets data-reveal="hidden" after
+ * mount, then "shown" when the element scrolls into view. */
+@utility reveal {
+    transition:
+        opacity 0.5s var(--ease-out-soft),
+        transform 0.5s var(--ease-out-soft);
+    &[data-reveal="hidden"] {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* --- Reduced motion -------------------------------------------------------
+ *    One switch for every effect above. Unlayered CSS beats Tailwind's
+ *    utilities layer, so this wins without !important. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .animate-fade-in,
+    .animate-pop-in {
+        animation: none;
+    }
+
+    .reveal,
+    .reveal[data-reveal="hidden"] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .nav-link::after { transition: none; }
 }

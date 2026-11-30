@@ -1,9 +1,27 @@
-export default async function Page() {
+import { CategorySection } from "@/components/home/categories/category-section"
+import { Hero } from "@/components/home/hero/hero"
+import { NewArrivals } from "@/components/home/new-arrivals/new-arrivals"
+import { PromoSection } from "@/components/home/promo/promo-section"
+import { ReviewsSection } from "@/components/testimonials/reviews-section"
+
+// Incremental Static Regeneration (ISR): `/` is still built once as static HTML, but Next.js
+// rebuilds it in the background at most once an hour when someone visits. Without this, the
+// promo would stay on the page after `endsAt` until the next deploy (the build-time render
+// decided it was active). The countdown hides itself in the browser in the meantime.
+export const revalidate = 3600
+
+// The homepage reads like a table of contents: each section fetches its own data
+// (the async ones are Server Components), so this file only orders them.
+// "Why choose Siyara?" isn't here: Day 5 merged it into the trust strip inside <Hero />.
+// The marquee ribbon was removed: it repeated the announcement bar and the trust strip.
+export default function HomePage() {
   return (
-    <div>
-      <span className="font-script">Hello</span>
-      <span className="font-playfair">World</span>
-      <span className="font-jost">Testing</span>
-    </div>
+    <main>
+      <Hero />
+      <CategorySection />
+      <NewArrivals />
+      <PromoSection />
+      <ReviewsSection />
+    </main>
   )
 }
