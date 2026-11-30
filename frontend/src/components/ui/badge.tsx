@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 // would bring back the generic tones and the `cn` package import fixed on Day 3.
 // Every tone keeps text at 4.5:1 or better. The mockup's white-on-gold-500 was about 2.4:1.
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-overline leading-none whitespace-nowrap uppercase tracking-wider [&_svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center gap-1 rounded-sm px-2 py-1 text-overline leading-none whitespace-nowrap uppercase tracking-wider [&_svg]:size-3",
   {
     variants: {
       tone: {
-        /** sale, "Hot" */
+        /** sale */
         brand: "bg-brand-600 text-white",
         /** bestseller, premium */
         gold: "bg-gold-100 text-gold-800",

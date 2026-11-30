@@ -38,7 +38,7 @@ export function NewArrivalsTabs({ tabs, cards }: { tabs: ArrivalTab[]; cards: Ar
             className={cn(
               "h-10 shrink-0 rounded-full border px-5 text-body-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               selected === tab.id
-                ? "border-brand-600 bg-brand-600 text-white shadow-md shadow-brand-200"
+                ? "border-brand-600 bg-brand-600 text-white"
                 : "border-border-subtle bg-surface-card text-text-secondary hover:border-brand-300 hover:text-brand-600",
             )}
           >

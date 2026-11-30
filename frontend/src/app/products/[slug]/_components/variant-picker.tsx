@@ -2,6 +2,8 @@ import Link from "next/link"
 import type { ProductVariant } from "@/data/products/types"
 import { cn } from "@/lib/utils"
 
+export const SIZE_PICKER_ID = "size-picker"
+
 type VariantPickerProps = {
   variants: ProductVariant[]
   color: string | null
@@ -53,7 +55,8 @@ export function VariantPicker({ variants, color, size, onColorChange, onSizeChan
       )}
 
       {sizes.length > 0 && (
-        <fieldset>
+        // the id lets the sticky bar's "Choose size" scroll back here
+        <fieldset id={SIZE_PICKER_ID} className="scroll-mt-28">
           <div className="flex items-center justify-between">
             <legend className="text-body-sm font-semibold text-text-primary">
               Size{size && <span className="font-normal text-text-secondary">: {size}</span>}

@@ -1,5 +1,8 @@
 // Homepage hero copy. Never comes from the API.
-import { BadgeCheck, Star, type LucideIcon } from "lucide-react"
+//
+// Keep it specific: what the shop sells, where it ships, how people pay. Dated campaign copy
+// ("Festive Edit 2026, just launched") belongs in the promo, which hides itself after `endsAt`;
+// written here it stays on the page after the campaign ends.
 
 export type HeroContent = {
   eyebrow: string
@@ -9,39 +12,14 @@ export type HeroContent = {
   primaryCta: { label: string; href: string }
   secondaryCta: { label: string; href: string }
   image: { src: string; alt: string }
-  floatingBadges: { icon: LucideIcon; title: string; subtitle: string }[]
-  /** avatars next to the social-proof line */
-  avatars: string[]
-}
-
-export type SocialProof = {
-  rating: number
-  /** pre-formatted so every place shows exactly the same text */
-  customers: string
-}
-
-// The mockup claimed 12,000+ women, 2,300+ customers and 2,300+ reviews in different places.
-// One number, used everywhere (hero, marquee, reviews heading). TODO: confirm the real figure.
-export const socialProof: SocialProof = {
-  rating: 4.9,
-  customers: "12,000+",
 }
 
 export const hero: HeroContent = {
-  eyebrow: "New Collection",
-  title: ["Your Style,", "Your Story"],
+  eyebrow: "Sarees · Kurtis · Lehengas",
+  title: ["Ethnic wear,", "picked in Kathmandu"],
   subtitle:
-    "Discover timeless ethnic fashion that makes you feel beautiful: handpicked sarees, kurtis & lehengas, made for you with love.",
-  primaryCta: { label: "Shop Now", href: "/products?collection=new-arrivals" },
-  secondaryCta: { label: "Explore Categories", href: "/products" },
+    "We choose every piece ourselves and check the stitching before it ships. Delivered anywhere in Nepal, and you can pay when it arrives.",
+  primaryCta: { label: "Shop new arrivals", href: "/products?collection=new-arrivals" },
+  secondaryCta: { label: "Browse everything", href: "/products" },
   image: { src: "/images/hero-model.jpg", alt: "Model wearing a blush pink Siyara saree" },
-  floatingBadges: [
-    { icon: BadgeCheck, title: "Festive Edit 2026", subtitle: "Just launched" },
-    { icon: Star, title: "Premium Fabric", subtitle: "Hand-finished" },
-  ],
-  avatars: [
-    "/images/product-saree-pink.jpg",
-    "/images/product-kurti-lavender.jpg",
-    "/images/product-anarkali-peach.jpg",
-  ],
 }

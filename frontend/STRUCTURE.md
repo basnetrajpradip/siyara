@@ -26,6 +26,8 @@ src/
 ├── app/                                   routes (Server Components unless noted)
 │   ├── layout.tsx                         fonts, metadata template, header/footer, overlays, Toaster
 │   ├── page.tsx                           / (static, revalidates hourly for the promo)
+│   ├── not-found.tsx                      site-wide 404 (unknown URLs)
+│   ├── error.tsx                          error boundary for every page (client)
 │   ├── globals.css                        tokens, type scale, z-index scale, effects, reduced motion
 │   ├── api/
 │   │   ├── search/route.ts                GET /api/search?q=       (search dialog)
@@ -37,9 +39,9 @@ src/
 │   │   │   └── _components/               product-filters (server Links), sort-select (client)
 │   │   └── [slug]/
 │   │       ├── page.tsx                   generateStaticParams + generateMetadata + notFound()
-│   │       ├── not-found.tsx
+│   │       ├── not-found.tsx              product-specific 404 (wins over app/not-found.tsx)
 │   │       └── _components/               product-gallery (client), product-info,
-│   │                                      variant-picker, buy-box (client)
+│   │                                      variant-picker, buy-box (client, incl. sticky mobile bar)
 │   ├── cart/                              server shell + _components/cart-view (client), cart-summary
 │   ├── wishlist/                          server shell + _components/wishlist-view (client)
 │   ├── checkout/page.tsx                  stub (proxy.ts requires login)
@@ -52,22 +54,24 @@ src/
 │
 ├── components/
 │   ├── ui/                                button (Siyara variants), badge, stars, quantity-stepper,
+│   │                                      empty-state (404s, errors, empty bag/wishlist, no results),
 │   │                                      sheet + dialog (shadcn, Base UI)
 │   ├── layout/                            container, reveal (client), section-heading, back-to-top (client)
 │   ├── navigation/                        announcement-bar, navbar, navbar-actions, nav-link, nav-dropdown,
 │   │                                      sticky-header, mobile-menu(+button), footer, newsletter-form, logo
-│   ├── products/                          product-card (server) + its islands wishlist-button,
-│   │                                      add-to-cart-button; product-grid (layout only)
+│   ├── products/                          product-card (server, whole card is the link) + its islands
+│   │                                      wishlist-button, add-to-cart-button (icon quick add for
+│   │                                      one-size, one-color items); product-grid (layout only)
 │   ├── cart/                              cart-drawer, cart-line, free-shipping-meter
 │   ├── search/                            search-dialog
 │   ├── testimonials/                      reviews-section, review-card (homepage + product page)
 │   └── home/                              hero/ (hero, trust-strip), categories/, new-arrivals/,
-│                                          promo/ (section, tier card, countdown, copy button), marquee/
+│                                          promo/ (section, tier card, countdown, copy button)
 │
 ├── data/
 │   ├── products/ categories/ testimonials/ promo/   types.ts (API contract) + data.ts (placeholder)
-│   ├── home/                              hero, trust, marquee copy
-│   ├── navigation/                        main-nav, footer-links
+│   ├── home/                              hero, trust copy
+│   ├── navigation/                        main-nav, footer-links (+ legal links for the bottom row)
 │   ├── search/                            popular-searches
 │   └── legal/                             about, shipping, returns, privacy, terms, faq, size-guide
 │
@@ -80,7 +84,7 @@ src/
 │
 ├── store/                                 use-cart-store, use-wishlist-store (persisted), use-ui-store,
 │                                          useAuthStore (initial setup)
-├── hooks/                                 use-has-mounted, use-scrolled, use-countdown, useDebounce,
+├── hooks/                                 use-has-mounted, use-scrolled, use-scrolled-past, use-countdown, useDebounce,
 │                                          + auth scaffolding (useAuth, usePaginatedList, useResendTimer)
 ├── services/ types/ configs/ validation/  axios clients, API types, route lists, zod schemas
 ├── assets/icons/                          brand SVG icons as components

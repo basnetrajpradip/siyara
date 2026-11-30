@@ -35,27 +35,22 @@ export async function NewArrivals() {
   return (
     <section aria-labelledby="new-arrivals-title" className="pt-12 pb-16 lg:pt-16 lg:pb-24">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            id="new-arrivals-title"
-            align="left"
-            eyebrow="Fresh this week"
-            title="New Arrivals"
-            subtitle="The latest festive styles, restocked in all sizes."
-          />
-          <Link
-            href="/products?collection=new-arrivals"
-            className="group mb-1 flex items-center gap-2 text-body-sm font-semibold text-brand-600 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            View all<span className="sr-only"> new arrivals</span>
-            <span
-              aria-hidden="true"
-              className="grid size-8 place-items-center rounded-full bg-blush-100 transition-colors group-hover:bg-brand-600 group-hover:text-white"
+        <SectionHeading
+          id="new-arrivals-title"
+          title="New arrivals"
+          action={
+            <Link
+              href="/products?collection=new-arrivals"
+              className="group flex items-center gap-1.5 text-body-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
             >
-              <ArrowRight className="size-4" />
-            </span>
-          </Link>
-        </div>
+              View all<span className="sr-only"> new arrivals</span>
+              <ArrowRight
+                className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </Link>
+          }
+        />
 
         <NewArrivalsTabs tabs={tabs} cards={cards} />
       </Container>

@@ -1,6 +1,5 @@
 import { CategorySection } from "@/components/home/categories/category-section"
 import { Hero } from "@/components/home/hero/hero"
-import { MarqueeRibbon } from "@/components/home/marquee/marquee-ribbon"
 import { NewArrivals } from "@/components/home/new-arrivals/new-arrivals"
 import { PromoSection } from "@/components/home/promo/promo-section"
 import { ReviewsSection } from "@/components/testimonials/reviews-section"
@@ -14,6 +13,7 @@ export const revalidate = 3600
 // The homepage reads like a table of contents: each section fetches its own data
 // (the async ones are Server Components), so this file only orders them.
 // "Why choose Siyara?" isn't here: Day 5 merged it into the trust strip inside <Hero />.
+// The marquee ribbon was removed: it repeated the announcement bar and the trust strip.
 export default function HomePage() {
   return (
     <main>
@@ -22,7 +22,6 @@ export default function HomePage() {
       <NewArrivals />
       <PromoSection />
       <ReviewsSection />
-      <MarqueeRibbon />
     </main>
   )
 }

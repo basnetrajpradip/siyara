@@ -29,9 +29,18 @@ export function getColorOptions(product: Product) {
   return [...seen].map(([name, hex]) => ({ name, hex }))
 }
 
-/** True when the customer has to pick a size before buying (clothing, not jhumkas). */
-export function needsSizeChoice(product: Product) {
-  return product.variants?.some((v) => v.size !== null) ?? false
+/**
+ * True when the customer has to choose something before buying: a size (clothing) or one of
+ * several colors (the jhumkas). Product cards only offer quick add when this is false.
+ */
+export function needsOptionChoice(product: Product) {
+  const variants = product.variants ?? []
+  return variants.some((v) => v.size !== null) || getColorOptions(product).length > 1
+}
+
+/** True when nothing can be bought: every variant (or the product itself) is out of stock. */
+export function isSoldOut(product: Product) {
+  return product.variants?.length ? product.variants.every((v) => v.stock <= 0) : product.stock <= 0
 }
 
 /**
@@ -49,5 +58,6 @@ export function buildCartLine(product: Product, variant: ProductVariant | null):
     size: variant?.size ?? null,
     color: variant?.color ?? null,
     unitPrice: getFinalPrice(product),
+    stock: variant?.stock ?? product.stock,
   }
 }

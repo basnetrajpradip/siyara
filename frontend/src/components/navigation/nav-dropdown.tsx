@@ -66,7 +66,7 @@ export function NavDropdown({ label, href, items, linkClassName }: NavDropdownPr
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
         )}
       >
-        <ul className="overflow-hidden rounded-xl border border-border-subtle bg-surface-card py-2 shadow-xl shadow-brand-600/15">
+        <ul className="overflow-hidden rounded-xl border border-border-subtle bg-surface-card py-2 shadow-lg">
           {items.map((item) => (
             <li key={item.href}>
               <NavLink

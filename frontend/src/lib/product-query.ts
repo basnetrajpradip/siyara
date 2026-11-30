@@ -14,7 +14,7 @@ export type ProductSort = (typeof SORT_OPTIONS)[number]["value"]
 export const DEFAULT_SORT: ProductSort = "featured"
 
 export const COLLECTIONS = {
-  "new-arrivals": "New Arrivals",
+  "new-arrivals": "New arrivals",
   sale: "Sale",
 } as const
 

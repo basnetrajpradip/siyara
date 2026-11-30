@@ -19,12 +19,12 @@ export function ProductGallery({ media, productName }: ProductGalleryProps) {
   const current = images[index]
 
   if (!current) {
-    return <div className="aspect-3/4 rounded-3xl bg-blush-50" />
+    return <div className="aspect-3/4 rounded-2xl bg-blush-50" />
   }
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row-reverse">
-      <div className="relative aspect-3/4 flex-1 overflow-hidden rounded-3xl border border-border-subtle bg-blush-50">
+      <div className="relative aspect-3/4 flex-1 overflow-hidden rounded-2xl bg-blush-50">
         <Image
           src={current.media.url}
           alt={current.media.alt ?? productName}

@@ -94,9 +94,6 @@ function MenuItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void 
       <li className="border-b border-border-subtle last:border-0">
         <NavLink href={item.href} onClick={onNavigate} className={cn(topLink, color)}>
           {item.label}
-          {item.highlight && (
-            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-overline leading-none text-white">Hot</span>
-          )}
         </NavLink>
       </li>
     )

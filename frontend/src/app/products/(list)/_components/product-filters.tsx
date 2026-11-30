@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { X } from "lucide-react"
 import type { Category } from "@/data/categories/types"
-import { COLLECTIONS, productsHref, type ProductQuery } from "@/lib/product-query"
+import { COLLECTIONS, productsHref, type ProductCollection, type ProductQuery } from "@/lib/product-query"
 import { cn } from "@/lib/utils"
 
 type ProductFiltersProps = {
@@ -10,8 +10,10 @@ type ProductFiltersProps = {
   categories: Category[]
 }
 
+// `relative`: the active collection pill holds an sr-only span (position: absolute). Without a
+// positioned parent it escapes the scrolling row's clipping and widens the whole page on phones.
 const pill =
-  "inline-flex h-10 shrink-0 items-center rounded-full border px-4 text-body-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+  "relative inline-flex h-10 shrink-0 items-center rounded-full border px-4 text-body-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 const pillIdle = "border-border-subtle bg-surface-card text-text-secondary hover:border-brand-300 hover:text-brand-600"
 const pillActive = "border-brand-600 bg-brand-600 text-white"
 
@@ -31,14 +33,13 @@ export function ProductFilters({ query, categories }: ProductFiltersProps) {
   // Category links keep the other filters (sort, collection, search), so they combine.
   const categoryHref = (slug?: string) => productsHref(query, { category: slug })
 
-  const chips = [
-    query.collection && { label: COLLECTIONS[query.collection], href: productsHref(query, { collection: undefined }) },
-    query.q && { label: `“${query.q}”`, href: productsHref(query, { q: undefined }) },
-  ].filter((chip): chip is { label: string; href: string } => Boolean(chip))
+  // The search term is the only filter without its own pill, so it gets a removable chip.
+  const chips = query.q ? [{ label: `“${query.q}”`, href: productsHref(query, { q: undefined }) }] : []
+  const collections = Object.entries(COLLECTIONS) as [ProductCollection, string][]
 
   return (
     <div className="space-y-3">
-      <nav aria-label="Filter by category">
+      <nav aria-label="Filter products">
         <ul className="edge-fade-x no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:mask-none">
           <li>
             <Link
@@ -59,6 +60,25 @@ export function ProductFilters({ query, categories }: ProductFiltersProps) {
                   className={cn(pill, active ? pillActive : pillIdle)}
                 >
                   {c.name}
+                </Link>
+              </li>
+            )
+          })}
+          {/* Collections combine with a category ("Sarees" + "Sale"), so they're toggles:
+              clicking the active one removes it. aria-pressed isn't valid on links, so the
+              state is in the link text for screen readers. */}
+          <li aria-hidden="true" className="mx-1 w-px shrink-0 self-stretch bg-border-subtle" />
+          {collections.map(([value, label]) => {
+            const active = query.collection === value
+            return (
+              <li key={value}>
+                <Link
+                  href={productsHref(query, { collection: active ? undefined : value })}
+                  className={cn(pill, active ? "border-brand-300 bg-blush-100 text-brand-700" : pillIdle)}
+                >
+                  {label}
+                  {active && <X className="ml-1.5 size-3.5" aria-hidden="true" />}
+                  {active && <span className="sr-only"> (selected, select to remove)</span>}
                 </Link>
               </li>
             )

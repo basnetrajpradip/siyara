@@ -400,8 +400,6 @@
 
     --animate-fade-in: fade-in 0.25s ease;
     --animate-pop-in: pop-in 0.35s ease;
-    --animate-float-soft: float-soft 5s ease-in-out infinite;
-    --animate-marquee-x: marquee-x 28s linear infinite;
 
     @keyframes fade-in {
         from { opacity: 0; }
@@ -411,15 +409,6 @@
         0% { transform: scale(0.4); }
         60% { transform: scale(1.25); }
         100% { transform: scale(1); }
-    }
-    @keyframes float-soft {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-    }
-    @keyframes marquee-x {
-        from { transform: translateX(0); }
-        /* the marquee renders its items twice, so -50% lands exactly on the copy */
-        to { transform: translateX(-50%); }
     }
 }
 
@@ -472,20 +461,6 @@
     }
 }
 
-/* Tailwind v4 has no animation-play-state utility. Used by the marquee: `hover:paused`. */
-@utility paused {
-    animation-play-state: paused;
-}
-
-/* soft dotted backdrop for hero / promo */
-@utility dot-grid {
-    background-image: radial-gradient(
-        color-mix(in oklab, var(--color-brand-600) 14%, transparent) 1.2px,
-        transparent 1.2px
-    );
-    background-size: 18px 18px;
-}
-
 /* light petals + dots, for use on dark brand backgrounds (promo banner) */
 @utility petal-pattern {
     background-image:
@@ -495,7 +470,7 @@
     background-size: auto, auto, 22px 22px;
 }
 
-/* gradient underline that grows on hover, and stays for the active link */
+/* underline that grows on hover, and stays for the active link */
 @utility nav-link {
     position: relative;
     &::after {
@@ -506,7 +481,7 @@
         bottom: -4px;
         height: 2px;
         border-radius: 999px;
-        background: linear-gradient(90deg, var(--color-brand-500), var(--color-gold-400));
+        background: var(--color-brand-600);
         transition: right 0.28s ease;
     }
     &:hover::after,
@@ -522,11 +497,11 @@
  * mount, then "shown" when the element scrolls into view. */
 @utility reveal {
     transition:
-        opacity 0.7s var(--ease-out-soft),
-        transform 0.7s var(--ease-out-soft);
+        opacity 0.5s var(--ease-out-soft),
+        transform 0.5s var(--ease-out-soft);
     &[data-reveal="hidden"] {
         opacity: 0;
-        transform: translateY(26px);
+        transform: translateY(12px);
     }
 }
 
@@ -537,9 +512,7 @@
     html { scroll-behavior: auto; }
 
     .animate-fade-in,
-    .animate-pop-in,
-    .animate-float-soft,
-    .animate-marquee-x {
+    .animate-pop-in {
         animation: none;
     }
 

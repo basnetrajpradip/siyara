@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CircleUserRound } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/empty-state"
 
 export const metadata: Metadata = { title: "My Account", robots: { index: false } }
 
@@ -11,16 +11,19 @@ export const metadata: Metadata = { title: "My Account", robots: { index: false 
 // visitors with a refresh-token cookie in; everyone else goes to /login first.
 export default function ProfilePage() {
   return (
-    <main className="py-20">
-      <Container className="flex max-w-md flex-col items-center text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-blush-50">
-          <CircleUserRound className="size-7 text-brand-400" aria-hidden="true" />
-        </span>
-        <h1 className="mt-5 text-h2 font-medium text-brand-800 sm:text-h1">My account</h1>
-        <p className="mt-2 text-body-lg text-text-secondary">Orders, addresses and account details will appear here.</p>
-        <Link href="/wishlist" className={cn(buttonVariants({ variant: "outline" }), "mt-7")}>
-          View your wishlist
-        </Link>
+    <main>
+      <Container>
+        <EmptyState
+          variant="page"
+          icon={CircleUserRound}
+          title="My account"
+          description="Orders, addresses and account details will appear here."
+          actions={
+            <Link href="/wishlist" className={buttonVariants({ variant: "outline" })}>
+              View your wishlist
+            </Link>
+          }
+        />
       </Container>
     </main>
   )

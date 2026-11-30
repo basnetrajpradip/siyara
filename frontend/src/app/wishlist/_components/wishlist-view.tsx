@@ -6,8 +6,10 @@ import { Heart } from "lucide-react"
 import { ProductCard } from "@/components/products/product-card"
 import { ProductGrid } from "@/components/products/product-grid"
 import { buttonVariants } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import type { Product } from "@/data/products/types"
 import { useHasMounted } from "@/hooks/use-has-mounted"
+import { MAX_IDS_PER_REQUEST } from "@/lib/config"
 import { useWishlistStore } from "@/store/use-wishlist-store"
 
 /** null = asked for, but no such product any more (so we don't ask again) */
@@ -26,7 +28,9 @@ export function WishlistView() {
   // Fetch only ids we don't have yet. Removing an item (the heart on a card) needs no request:
   // the list below is derived from the current ids, so the card disappears straight away.
   const missing = ids.filter((id) => !fetched.products.has(id))
-  const missingKey = missing.join(",")
+  // One batch per request: the route answers at most MAX_IDS_PER_REQUEST ids. When a batch
+  // arrives, `missing` shrinks, missingKey changes, and the effect asks for the next batch.
+  const missingKey = missing.slice(0, MAX_IDS_PER_REQUEST).join(",")
 
   useEffect(() => {
     if (!missingKey) return
@@ -55,7 +59,7 @@ export function WishlistView() {
     return (
       <ProductGrid className="mt-8">
         {Array.from({ length: Math.max(1, Math.min(hasMounted ? ids.length : 4, 8)) }, (_, i) => (
-          <div key={i} aria-hidden="true" className="aspect-3/5 animate-pulse rounded-2xl bg-blush-50 motion-reduce:animate-none" />
+          <div key={i} aria-hidden="true" className="aspect-3/4 animate-pulse rounded-xl bg-blush-50 motion-reduce:animate-none" />
         ))}
       </ProductGrid>
     )
@@ -70,18 +74,17 @@ export function WishlistView() {
 
   if (products.length === 0) {
     return (
-      <div className="mt-8 flex flex-col items-center rounded-3xl bg-blush-50 px-6 py-16 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-white">
-          <Heart className="size-7 text-brand-300" aria-hidden="true" />
-        </span>
-        <p className="mt-4 font-serif text-h4 text-text-primary">Nothing saved yet</p>
-        <p className="mt-1 max-w-sm text-body-md text-text-secondary">
-          Tap the heart on any piece you love and it&apos;ll wait for you here.
-        </p>
-        <Link href="/products" className={buttonVariants({ className: "mt-6" })}>
-          Explore the collection
-        </Link>
-      </div>
+      <EmptyState
+        className="mt-8 rounded-2xl border border-border-subtle"
+        icon={Heart}
+        title="Nothing saved yet"
+        description="Tap the heart on a product to keep it here for later."
+        actions={
+          <Link href="/products" className={buttonVariants()}>
+            Browse products
+          </Link>
+        }
+      />
     )
   }
 

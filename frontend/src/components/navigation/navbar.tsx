@@ -39,11 +39,6 @@ export function Navbar() {
             ) : (
               <NavLink key={item.href} href={item.href} className={className}>
                 {item.label}
-                {item.highlight && (
-                  <span className="ml-1 rounded-full bg-brand-600 px-1.5 py-px text-overline leading-none text-white">
-                    Hot
-                  </span>
-                )}
               </NavLink>
             )
           })}

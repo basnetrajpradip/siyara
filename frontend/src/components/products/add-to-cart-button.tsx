@@ -12,8 +12,9 @@ type AddToCartButtonProps = {
   className?: string
 }
 
-// Only for items that need no choice (one-size accessories). Clothing gets a "Choose size"
-// link instead, decided in ProductCard on the server, so that link ships no JavaScript.
+// Quick add on product cards. ProductCard (a Server Component) renders it only for items that
+// need no choice: one size and one color. Everything else links to the product page.
+// Icon-only, so the name lives in aria-label (and in a tooltip via `title`).
 export function AddToCartButton({ line, className }: AddToCartButtonProps) {
   const add = useCartStore((s) => s.add)
 
@@ -27,10 +28,17 @@ export function AddToCartButton({ line, className }: AddToCartButtonProps) {
   }
 
   return (
-    <button type="button" onClick={handleClick} className={cn(className)}>
-      <ShoppingBag className="size-4" aria-hidden="true" />
-      Add to bag
-      <span className="sr-only">: {line.name}</span>
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label={`Add ${line.name} to bag`}
+      title="Add to bag"
+      className={cn(
+        "grid size-10 place-items-center rounded-full bg-surface-card text-ink-800 shadow-md transition-colors hover:bg-brand-600 hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        className,
+      )}
+    >
+      <ShoppingBag className="size-4.5" aria-hidden="true" />
     </button>
   )
 }

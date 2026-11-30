@@ -6,7 +6,11 @@ export const FREE_SHIPPING_THRESHOLD = 2999
 
 export const SITE = {
   name: "Siyara",
-  tagline: "Elegance in Every Thread",
+  /**
+   * The public address, used to turn relative URLs (og:image) into absolute ones in social
+   * previews. Set NEXT_PUBLIC_SITE_URL in production; the fallback only suits local work.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Shop sarees, kurtis, lehengas and accessories online in Nepal. Handpicked ethnic wear, delivered to your door.",
 } as const
@@ -32,3 +36,9 @@ export const PAYMENT_METHODS = ["eSewa", "Khalti", "FonePay", "Visa", "COD"] as 
 
 /** Days a customer has to return or exchange an item. */
 export const RETURN_WINDOW_DAYS = 7
+
+/**
+ * Most product ids one GET /api/products?ids= request may ask for. The route enforces it and
+ * the wishlist splits longer lists into batches of this size.
+ */
+export const MAX_IDS_PER_REQUEST = 60

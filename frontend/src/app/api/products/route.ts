@@ -1,8 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { MAX_IDS_PER_REQUEST } from "@/lib/config"
 import { getProductsByIds } from "@/lib/products"
-
-/** No real wishlist will hold more; also caps how much work one request can ask for. */
-const MAX_IDS = 60
 
 /**
  * GET /api/products?ids=prod_a,prod_b → Product[] (in the order asked, unknown ids skipped)
@@ -17,7 +15,8 @@ export async function GET(request: NextRequest) {
     .split(",")
     .map((id) => id.trim())
     .filter(Boolean)
-    .slice(0, MAX_IDS)
+        // caps how much work one request can ask for; the wishlist asks in batches of this size
+    .slice(0, MAX_IDS_PER_REQUEST)
 
   return NextResponse.json(await getProductsByIds(ids))
 }

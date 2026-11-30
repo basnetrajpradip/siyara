@@ -13,16 +13,11 @@ export async function CategorySection() {
   return (
     <section aria-labelledby="categories-title" className="pt-12 lg:pt-16">
       <Container>
-        <SectionHeading
-          id="categories-title"
-          eyebrow="Curated for you"
-          title="Shop by Category"
-          subtitle="Four handpicked edits for every occasion, from everyday kurtis to bridal lehengas."
-        />
+        <SectionHeading id="categories-title" title="Shop by category" />
         <Reveal>
           {/* Phones: a swipeable row that bleeds to the screen edge (-mx-4 px-4), with a fade
               on the edge that has more tiles. From sm up: a plain 4-column grid, no fade. */}
-          <ul className="edge-fade-x no-scrollbar -mx-4 mt-7 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:mask-none">
+          <ul className="edge-fade-x no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:mask-none">
             {categories.map((category) => (
               <li key={category.id} className="w-37 shrink-0 snap-start sm:w-auto">
                 <CategoryTile category={category} />

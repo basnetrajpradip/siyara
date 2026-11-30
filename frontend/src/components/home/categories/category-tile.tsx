@@ -10,7 +10,7 @@ export function CategoryTile({ category }: { category: Category }) {
       href={`/products?category=${category.slug}`}
       className="group block rounded-t-full rounded-b-2xl text-center focus-visible:outline-none"
     >
-      <div className="relative aspect-3/4 overflow-hidden rounded-t-full rounded-b-2xl border border-border-subtle bg-blush-50 shadow-sm transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:shadow-brand-200 group-hover:ring-2 group-hover:ring-gold-400/60 group-focus-visible:ring-2 group-focus-visible:ring-ring motion-reduce:group-hover:translate-y-0">
+      <div className="relative aspect-3/4 overflow-hidden rounded-t-full rounded-b-2xl bg-blush-50 group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
         {category.image && (
           <Image
             src={category.image}
@@ -23,7 +23,7 @@ export function CategoryTile({ category }: { category: Category }) {
           />
         )}
       </div>
-      <p className="mt-3 text-body-md font-semibold text-text-primary transition-colors group-hover:text-brand-600">
+      <p className="mt-3 text-body-md font-semibold text-text-primary underline-offset-4 group-hover:underline">
         {category.name}
       </p>
       {category.description && <p className="text-caption font-normal text-text-secondary">{category.description}</p>}

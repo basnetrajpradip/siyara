@@ -7,7 +7,7 @@ export type NavChild = { label: string; href: string }
 export type NavItem = {
   label: string
   href: string
-  /** shows the "Hot" pill and brand color (Sale) */
+  /** shown in the brand color (Sale) */
   highlight?: boolean
   children?: NavChild[]
 }
@@ -16,7 +16,7 @@ const category = (slug: string) => `/products?category=${slug}`
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "New Arrivals", href: "/products?collection=new-arrivals" },
+  { label: "New arrivals", href: "/products?collection=new-arrivals" },
   {
     label: "Sarees",
     href: category("sarees"),

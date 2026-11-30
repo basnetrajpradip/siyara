@@ -11,7 +11,7 @@ export function CartSummary({ subtotal }: { subtotal: number }) {
   const freeDelivery = subtotal >= FREE_SHIPPING_THRESHOLD
 
   return (
-    <aside aria-labelledby="summary-title" className="rounded-3xl border border-border-subtle bg-surface-card p-5 sm:p-6 lg:sticky lg:top-28">
+    <aside aria-labelledby="summary-title" className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6 lg:sticky lg:top-28">
       <h2 id="summary-title" className="font-serif text-h4 text-text-primary">
         Order summary
       </h2>

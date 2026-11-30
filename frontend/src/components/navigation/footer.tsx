@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { ArrowRight, Heart, Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { FacebookIcon, InstagramIcon, TiktokIcon, YoutubeIcon } from "@/assets/icons"
 import { Container } from "@/components/layout/container"
-import { footerLinkGroups } from "@/data/navigation/footer-links"
+import { footerLinkGroups, legalLinks } from "@/data/navigation/footer-links"
 import { CONTACT, PAYMENT_METHODS, SITE, SOCIALS } from "@/lib/config"
 import { Logo } from "./logo"
 import { NewsletterForm } from "./newsletter-form"
@@ -17,21 +17,18 @@ const socialLinks = [
 // The base layer styles every <h2> as a large brand-colored serif heading, so these small labels
 // override it. They are h2s (not h3s) because the footer sits right after the page content, and an
 // h3 there would skip a level on pages without their own h2 (axe "heading-order").
-const columnHeading = "font-sans text-overline text-gold-300 uppercase"
+const columnHeading = "font-sans text-body-sm font-semibold text-white"
 
 // Server Component: links, contact details and copy are static, so the whole footer ships as
 // HTML. Only <NewsletterForm /> is a client island.
 export function Footer() {
   return (
     <footer className="mt-auto bg-surface-inverse text-blush-100">
-      {/* gold hairline */}
-      <div aria-hidden="true" className="h-0.75 bg-linear-to-r from-transparent via-gold-500 to-transparent" />
-
-      <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.1fr] lg:py-14">
+      <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.2fr] lg:py-14">
         <div>
-          <Logo variant="inverse" showTagline />
+          <Logo variant="inverse" />
           <p className="mt-4 max-w-xs text-body-md text-blush-100/70">
-            {SITE.name} is your destination for elegant ethnic wear and trendy fashion, made for you with love.
+            Sarees, kurtis and lehengas, picked and packed in Kathmandu and delivered across Nepal.
           </p>
           <ul className="mt-5 flex gap-2.5">
             {socialLinks.map(({ label, href, Icon }) => (
@@ -41,7 +38,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${SITE.name} on ${label}`}
-                  className="grid size-10 place-items-center rounded-full bg-white/10 text-blush-100 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-brand-600 hover:text-white hover:ring-brand-500 focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none motion-reduce:hover:translate-y-0"
+                  className="grid size-10 place-items-center rounded-full text-blush-100/75 ring-1 ring-white/15 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -68,15 +65,9 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-8 items-center gap-1.5 text-body-md text-blush-100/75 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none"
+                    className="flex min-h-8 items-center text-body-md text-blush-100/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white focus-visible:underline focus-visible:outline-none"
                   >
-                    <ArrowRight
-                      className="size-3 -translate-x-1 text-brand-300 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
-                      aria-hidden="true"
-                    />
-                    <span className="-ml-4 transition-[margin] group-hover:ml-0 motion-reduce:transition-none">
-                      {link.label}
-                    </span>
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -85,7 +76,7 @@ export function Footer() {
         ))}
 
         <div>
-          <h2 className={columnHeading}>Contact Us</h2>
+          <h2 className={columnHeading}>Contact</h2>
           <address className="mt-4 space-y-1 text-body-md text-blush-100/75 not-italic">
             <a href={CONTACT.phoneHref} className="flex min-h-8 items-center gap-2.5 text-blush-100/75 hover:text-white">
               <Phone className="size-4 shrink-0 text-brand-300" aria-hidden="true" /> {CONTACT.phone}
@@ -99,22 +90,25 @@ export function Footer() {
           </address>
 
           <h2 className={`${columnHeading} mt-6`}>Newsletter</h2>
-          <p className="mt-2 text-body-sm text-blush-100/70">
-            Get new arrivals, festive offers and members-only deals first.
-          </p>
+          <p className="mt-2 text-body-sm text-blush-100/70">New pieces and sale dates, about twice a month.</p>
           <NewsletterForm />
         </div>
       </Container>
 
-      <div className="border-t border-white/10 bg-black/25">
-        <Container className="flex flex-col items-center justify-between gap-2 py-4 text-caption font-normal text-blush-100/60 sm:flex-row">
+      <div className="border-t border-white/10">
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-caption font-normal text-blush-100/60">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name}, Kathmandu
           </p>
-          <p className="flex items-center gap-1.5">
-            Designed with <Heart className="size-3.5 fill-brand-400 text-brand-400" aria-label="love" /> for our lovely
-            customers
-          </p>
+          <ul className="flex gap-4">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-blush-100/60 hover:text-white hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </div>
     </footer>

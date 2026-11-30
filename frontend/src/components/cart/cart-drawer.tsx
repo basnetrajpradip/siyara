@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ArrowRight, ShoppingBag, X } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { formatRs } from "@/lib/format"
 import { cn } from "@/lib/utils"
@@ -38,7 +39,7 @@ export function CartDrawer() {
         <SheetHeader className="flex-row items-center justify-between border-b border-border-subtle px-5 py-3">
           <SheetTitle className="flex items-center gap-2 font-serif text-h4 text-text-primary">
             <ShoppingBag className="size-5 text-brand-600" aria-hidden="true" />
-            Shopping Bag
+            Your bag
             {count > 0 && (
               <span className="rounded-full bg-blush-100 px-2 py-0.5 font-sans text-caption text-brand-700">
                 {count} {count === 1 ? "item" : "items"}
@@ -94,17 +95,16 @@ export function CartDrawer() {
 
 function EmptyBag() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-5 text-center">
-      <span className="grid size-16 place-items-center rounded-full bg-blush-50">
-        <ShoppingBag className="size-7 text-brand-300" aria-hidden="true" />
-      </span>
-      <p className="mt-4 font-serif text-h4 text-text-primary">Your bag is empty</p>
-      <p className="mt-1 max-w-60 text-body-sm text-text-secondary">
-        Beautiful sarees, kurtis and more are waiting for you.
-      </p>
-      <SheetClose className={cn(buttonVariants(), "mt-5")}>
-        Start Shopping <ArrowRight className="size-4" aria-hidden="true" />
-      </SheetClose>
-    </div>
+    <EmptyState
+      className="flex-1 justify-center px-5"
+      icon={ShoppingBag}
+      title="Your bag is empty"
+      description="Anything you add stays here, even if you close the tab."
+      actions={
+        <SheetClose className={buttonVariants()}>
+          Start shopping <ArrowRight aria-hidden="true" />
+        </SheetClose>
+      }
+    />
   )
 }

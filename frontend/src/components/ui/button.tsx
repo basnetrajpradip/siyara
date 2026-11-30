@@ -18,7 +18,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         /** the one main action in a view */
-        primary: "bg-brand-600 text-white shadow-lg shadow-brand-200 hover:bg-brand-700",
+        primary: "bg-brand-600 text-white hover:bg-brand-700",
         /** the second action next to a primary one */
         outline: "border border-ink-900/15 bg-white/70 text-ink-900 hover:border-brand-300 hover:text-brand-600",
         /** icon buttons and quiet actions (close, menu, search) */
@@ -27,8 +27,8 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-11 px-6 text-body-sm",
-        /** Hero and drawer CTAs. The only buttons that stay uppercase after the Day 5 pass. */
-        lg: "h-13 px-8 text-body-sm tracking-wider uppercase",
+        /** Hero, buy box and drawer CTAs. Bigger, but sentence case like every other button. */
+        lg: "h-13 px-8 text-body-md",
         /** 44px: the WCAG minimum touch target. Use this unless space is tight. */
         icon: "size-11 [&_svg:not([class*='size-'])]:size-5",
         /** 40px: the navbar, where five 44px icons would crowd a 360px phone */

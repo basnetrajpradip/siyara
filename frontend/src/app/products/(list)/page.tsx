@@ -1,13 +1,21 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import { SearchX } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { ProductCard } from "@/components/products/product-card"
 import { ProductGrid } from "@/components/products/product-grid"
 import { buttonVariants } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import type { Category } from "@/data/categories/types"
 import { getCategories, getCategoryBySlug } from "@/lib/categories"
-import { COLLECTIONS, parseProductQuery, type ProductQuery, type RawSearchParams } from "@/lib/product-query"
+import {
+  COLLECTIONS,
+  parseProductQuery,
+  productsHref,
+  type ProductQuery,
+  type RawSearchParams,
+} from "@/lib/product-query"
 import { getProducts } from "@/lib/products"
 import { ProductFilters } from "./_components/product-filters"
 import { SortSelect } from "./_components/sort-select"
@@ -20,10 +28,11 @@ type ProductsPageProps = {
 
 /** "Sarees", "Sale", "Search results for “silk”"… one heading for whatever the URL asks for. */
 function describe(query: ProductQuery, category: Category | null) {
-  if (query.q) return { title: `Results for “${query.q}”`, eyebrow: "Search" }
-  if (category) return { title: category.name, eyebrow: query.collection ? COLLECTIONS[query.collection] : "Shop" }
-  if (query.collection) return { title: COLLECTIONS[query.collection], eyebrow: "Collection" }
-  return { title: "All Products", eyebrow: "Shop" }
+  if (query.q) return { title: `Results for “${query.q}”` }
+  if (category && query.collection) return { title: `${category.name}: ${COLLECTIONS[query.collection]}` }
+  if (category) return { title: category.name }
+  if (query.collection) return { title: COLLECTIONS[query.collection] }
+  return { title: "All products" }
 }
 
 // generateMetadata gets the same props as the page, so each filtered URL gets its own <title>.
@@ -45,14 +54,18 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   // Independent fetches start together instead of one after the other.
   const [products, categories] = await Promise.all([getProducts(query), getCategories({ includeChildren: true })])
   const category = categories.find((c) => c.slug === query.category) ?? null
-  const { title, eyebrow } = describe(query, category)
+
+  // An unknown slug (an old link, a typo) would show "All Products · 0 products". Send the
+  // visitor to the same URL without it instead. redirect() throws, so nothing below runs.
+  if (query.category && !category) redirect(productsHref(query, { category: undefined }))
+
+  const { title } = describe(query, category)
 
   return (
     <main className="pt-8 pb-16 lg:pt-12 lg:pb-24">
       <Container>
         <header>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-1 text-h2 font-medium text-brand-800 sm:text-h1">{title}</h1>
+          <h1 className="text-h2 font-medium text-brand-800 sm:text-h1">{title}</h1>
         </header>
 
         <div className="mt-6">
@@ -77,18 +90,17 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             ))}
           </ProductGrid>
         ) : (
-          <div className="mt-10 flex flex-col items-center rounded-3xl bg-blush-50 px-6 py-14 text-center">
-            <SearchX className="size-10 text-brand-300" aria-hidden="true" />
-            <p className="mt-4 font-serif text-h4 text-text-primary">Nothing matches those filters</p>
-            <p className="mt-1 max-w-sm text-body-md text-text-secondary">
-              {query.q
-                ? "Try a shorter word, like “saree” or “kurti”."
-                : "New styles arrive every Friday. In the meantime, the full collection is one tap away."}
-            </p>
-            <Link href="/products" className={buttonVariants({ className: "mt-6" })}>
-              See all products
-            </Link>
-          </div>
+          <EmptyState
+            className="mt-8 rounded-2xl border border-border-subtle"
+            icon={SearchX}
+            title="Nothing matches those filters"
+            description={query.q ? "Try a shorter word, like “saree” or “kurti”." : "Try another category, or clear the filters."}
+            actions={
+              <Link href="/products" className={buttonVariants()}>
+                See all products
+              </Link>
+            }
+          />
         )}
       </Container>
     </main>

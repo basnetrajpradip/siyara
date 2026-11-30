@@ -9,9 +9,11 @@ import { ProductGrid } from "@/components/products/product-grid"
 import { WishlistButton } from "@/components/products/wishlist-button"
 import { ReviewsSection } from "@/components/testimonials/reviews-section"
 import { FREE_SHIPPING_THRESHOLD, RETURN_WINDOW_DAYS } from "@/lib/config"
+import { getCategories } from "@/lib/categories"
 import { formatRs } from "@/lib/format"
 import { buildCartLine, getPrimaryImage } from "@/lib/product-utils"
 import { getProductBySlug, getProducts, getRelatedProducts } from "@/lib/products"
+import { getProductReviews } from "@/lib/testimonials"
 import { BuyBox } from "./_components/buy-box"
 import { ProductGallery } from "./_components/product-gallery"
 import { ProductInfo } from "./_components/product-info"
@@ -49,7 +51,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
   // Stops rendering and shows the nearest not-found.tsx (./not-found.tsx) with a 404 status.
   if (!product) notFound()
 
-  const related = await getRelatedProducts(product)
+  // Independent, so they run in parallel. getProductReviews is cache()d: <ReviewsSection />
+  // below asks for the same reviews and gets this result instead of a second lookup.
+  const [related, reviews, categories] = await Promise.all([
+    getRelatedProducts(product),
+    getProductReviews(product.id),
+    getCategories({ includeChildren: true }),
+  ])
+
+  // Home › Sarees › Silk Sarees › product: include the parent when the category is a child.
+  const parent = product.category.parentId ? categories.find((c) => c.id === product.category.parentId) : null
+  const crumbs = [
+    { label: "Home", href: "/" },
+    ...(parent ? [{ label: parent.name, href: `/products?category=${parent.slug}` }] : []),
+    { label: product.category.name, href: `/products?category=${product.category.slug}` },
+  ]
   const details = [
     product.fabric && { label: "Fabric", value: product.fabric },
     product.careInstructions && { label: "Care", value: product.careInstructions },
@@ -61,10 +77,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <Container>
         <nav aria-label="Breadcrumb" className="py-4">
           <ol className="flex flex-wrap items-center gap-1 text-body-sm text-text-secondary">
-            {[
-              { label: "Home", href: "/" },
-              { label: product.category.name, href: `/products?category=${product.category.slug}` },
-            ].map((crumb) => (
+            {crumbs.map((crumb) => (
               <li key={crumb.href} className="flex items-center gap-1">
                 <Link href={crumb.href} className="text-text-secondary hover:text-brand-600">
                   {crumb.label}
@@ -85,19 +98,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <div className="lg:py-4">
-            <ProductInfo product={product} />
+            <ProductInfo product={product} hasReviews={reviews.length > 0} />
             <div className="mt-8">
               {/* The server builds the cart snapshot; the client only adds the chosen variant. */}
               <BuyBox baseLine={buildCartLine(product, null)} variants={product.variants ?? []} />
             </div>
 
-            <ul className="mt-8 space-y-3 rounded-2xl bg-blush-50 p-5 text-body-sm text-text-secondary">
+            <ul className="mt-8 space-y-2.5 border-t border-border-subtle pt-6 text-body-sm text-text-secondary">
               <li className="flex items-center gap-3">
-                <Truck className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                <Truck className="size-4.5 shrink-0 text-brand-600" aria-hidden="true" />
                 Free delivery in Nepal on orders above {formatRs(FREE_SHIPPING_THRESHOLD)}
               </li>
               <li className="flex items-center gap-3">
-                <RotateCcw className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                <RotateCcw className="size-4.5 shrink-0 text-brand-600" aria-hidden="true" />
                 {RETURN_WINDOW_DAYS}-day returns and exchange.{" "}
                 <Link href="/returns" className="font-medium underline underline-offset-4">
                   Details
@@ -105,20 +118,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </li>
             </ul>
 
-            {details.length > 0 && (
+            {/* The description shows even when there are no detail rows (it used to be inside
+                the details check and disappeared with them). */}
+            {(product.description || details.length > 0) && (
               <section aria-labelledby="details-title" className="mt-8">
                 <h2 id="details-title" className="font-sans text-body-lg font-semibold text-text-primary">
                   Product details
                 </h2>
                 {product.description && <p className="mt-2 text-body-md text-text-secondary">{product.description}</p>}
-                <dl className="mt-3 divide-y divide-border-subtle border-y border-border-subtle">
-                  {details.map((d) => (
-                    <div key={d.label} className="flex gap-4 py-2.5 text-body-md">
-                      <dt className="w-20 shrink-0 text-text-tertiary">{d.label}</dt>
-                      <dd className="text-text-primary">{d.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {details.length > 0 && (
+                  <dl className="mt-3 divide-y divide-border-subtle border-y border-border-subtle">
+                    {details.map((d) => (
+                      <div key={d.label} className="flex gap-4 py-2.5 text-body-md">
+                        <dt className="w-20 shrink-0 text-text-tertiary">{d.label}</dt>
+                        <dd className="text-text-primary">{d.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </section>
             )}
           </div>
@@ -131,7 +148,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="pt-4 pb-12">
           <Container>
-            <SectionHeading id="related-title" align="left" title="You may also like" />
+            <SectionHeading id="related-title" title="You may also like" />
             <ProductGrid className="mt-6">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} />

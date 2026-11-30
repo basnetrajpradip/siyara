@@ -6,18 +6,27 @@ import { formatRs } from "@/lib/format"
 import { getDiscountPercent, getFinalPrice } from "@/lib/product-utils"
 
 // Server Component: name, rating and price are plain HTML. Nothing here reacts to the user.
-export function ProductInfo({ product }: { product: Product }) {
+type ProductInfoProps = {
+  product: Product
+  /** the rating links down to the reviews, so it only shows when there are some to read */
+  hasReviews: boolean
+}
+
+export function ProductInfo({ product, hasReviews }: ProductInfoProps) {
   const percentOff = getDiscountPercent(product)
 
   return (
     <div>
-      <Link href={`/products?category=${product.category.slug}`} className="eyebrow hover:underline">
+      <Link
+        href={`/products?category=${product.category.slug}`}
+        className="text-body-sm text-text-secondary underline-offset-4 hover:text-brand-600 hover:underline"
+      >
         {product.category.name}
       </Link>
       {/* the page's only h1; the base style would make it display-size, too big next to a photo */}
       <h1 className="mt-2 text-h2 font-medium text-text-primary sm:text-h1">{product.name}</h1>
 
-      {product.avgRating !== undefined && (
+      {hasReviews && product.avgRating !== undefined && (
         <a href="#reviews-title" className="mt-3 inline-flex items-center gap-2 text-body-sm text-text-secondary hover:text-brand-600">
           <Stars value={product.avgRating} className="[&_svg]:size-4" />
           {product.avgRating.toFixed(1)}

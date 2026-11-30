@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { QuantityStepper } from "@/components/ui/quantity-stepper"
 import { formatRs } from "@/lib/format"
 import { cn } from "@/lib/utils"
-import { lineKey, MAX_LINE_QTY, useCartStore, type CartLine as CartLineData } from "@/store/use-cart-store"
+import { lineKey, lineMaxQty, useCartStore, type CartLine as CartLineData } from "@/store/use-cart-store"
 
 type CartLineProps = {
   line: CartLineData
@@ -68,7 +68,7 @@ export function CartLine({ line, index, onNavigate }: CartLineProps) {
         <div className="mt-1.5 flex items-center justify-between gap-2">
           <QuantityStepper
             value={line.qty}
-            max={MAX_LINE_QTY}
+            max={lineMaxQty(line)}
             onChange={(qty) => setQty(key, qty)}
             label={`Quantity of ${line.name}`}
           />

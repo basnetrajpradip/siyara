@@ -3,7 +3,7 @@ import { Container } from "@/components/layout/container"
 import { CartView } from "./_components/cart-view"
 
 export const metadata: Metadata = {
-  title: "Shopping Bag",
+  title: "Your bag",
   // a bag is personal: nothing here for search engines
   robots: { index: false },
 }
@@ -14,7 +14,7 @@ export default function CartPage() {
   return (
     <main className="pt-8 pb-16 lg:pt-12 lg:pb-24">
       <Container>
-        <h1 className="text-h2 font-medium text-brand-800 sm:text-h1">Shopping Bag</h1>
+        <h1 className="text-h2 font-medium text-brand-800 sm:text-h1">Your bag</h1>
         <CartView />
       </Container>
     </main>

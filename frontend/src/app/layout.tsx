@@ -14,8 +14,11 @@ import { FREE_SHIPPING_THRESHOLD, SITE } from "@/lib/config"
 import { formatRs } from "@/lib/format"
 
 export const metadata: Metadata = {
+  // Relative URLs in metadata (og:image: "/images/…") are resolved against this. Without it,
+  // Next.js falls back to localhost and shared links on Facebook/WhatsApp show no picture.
+  metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | ${SITE.tagline} | Women's Ethnic Wear in Nepal`,
+    default: `${SITE.name} | Women's Ethnic Wear in Nepal`,
     // Pages that export their own `title` (e.g. a product page) become "Royal Red Bridal Lehenga | Siyara"
     template: `%s | ${SITE.name}`,
   },

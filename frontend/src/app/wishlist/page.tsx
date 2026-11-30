@@ -8,8 +8,7 @@ export default function WishlistPage() {
   return (
     <main className="pt-8 pb-16 lg:pt-12 lg:pb-24">
       <Container>
-        <p className="eyebrow">Saved for later</p>
-        <h1 className="mt-1 text-h2 font-medium text-brand-800 sm:text-h1">Your Wishlist</h1>
+        <h1 className="text-h2 font-medium text-brand-800 sm:text-h1">Wishlist</h1>
         <WishlistView />
       </Container>
     </main>
